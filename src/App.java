@@ -1,5 +1,21 @@
+import java.util.List;
+import java.util.Set;
+
+import controllers.ShipmentController;
+import data.ShipmentData;
+import models.Shipment;
+
 public class App {
-    public static void main(String[] args) throws Exception {
-        System.out.println("Hello, World!");
+    public static void main(String[] args) {
+        List<Shipment> shipments = ShipmentData.createShipments();
+
+        ShipmentController controller = new ShipmentController();
+
+        Set<Shipment> ordered = controller.filterAndOrderShipments(shipments, 50000);
+
+        List<Shipment> bulky = controller.classifyAndExtractShipments(shipments, "BULKY");
+
+        System.out.println("Method A: " + ordered.size());
+        System.out.println("BULKY: " + bulky.size());
     }
 }
